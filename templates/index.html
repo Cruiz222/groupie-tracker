@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Artists Page</title>
+    </head>
+
+    <body>
+        {{range .Artists}}
+        <img src="{{.Image}}" alt="{{.Name}}">
+        <p>{{.Name}}</p>
+
+        <a href="/artist?id={{.ID}}">view details</a>
+
+        {{else}}
+        <p>No match found for {{.Query}}</p>
+        {{end}}
+
+        <div class="search-section">
+            <form action="/search" method="get">
+                <input type="text" name="q" value="{{.Query}}" placeholder="search artists by name, album, location, members, creationyear">
+
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+    </body>
+</html>

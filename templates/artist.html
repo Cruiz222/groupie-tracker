@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>{{.Name}}</title>
+    </head>
+
+    <body>
+        <a href="/">back</a>
+
+        <img src="{{.Image}}" alt="{{.Name}}">
+
+        <h1>{{.Name}}</h1>
+
+        <p><strong>FirstAlbum</strong>{{.FirstAlbum}}</p>
+        <p><strong>Creation Date</strong>{{.CreationDate}}</p>
+
+        <h2>Location</h2>
+        {{range .Locations}}
+        <ul>
+            <li>{{.}}</li>
+        </ul>
+        {{end}}
+
+        <h2>Member</h2>
+        {{range .Members}}
+        <ul>
+            <li>{{.}}</li>
+        </ul>
+        {{end}}
+
+        <h2>Relations</h2>
+        {{range $locations, $dates := .Relations}}
+        <h3>{{$locations}}</h3>
+
+        {{range $dates}}
+        <ul>
+            <li>{{.}}</li>
+        </ul>
+        {{end}}
+
+        {{end}}
+
+        <h2>Concert Dates</h2>
+        {{range .Dates}}
+        <ul>
+            <li>{{.}}</li>
+        </ul>
+        {{end}}
+    </body>
+</html>
